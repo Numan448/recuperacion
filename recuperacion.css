@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  color: #333;
+}
+
+header {
+  background-color: #1a1f71;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+header nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contenido {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 50px;
+}
+
+.info {
+  max-width: 500px;
+}
+
+.info h2 {
+  font-size: 32px;
+  color: #1a1f71;
+  margin-bottom: 20px;
+}
+
+.info p {
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.info button {
+  background-color: #1a1f71;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.info button:hover {
+  background-color: #6f08ed;
+}
+
+.tarjeta-contenedor {
+  perspective: 1000px;
+}
+
+.tarjeta {
+  width: 400px;
+  height: 220px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.tarjeta:hover {
+  transform: rotateY(180deg);
+}
+
+.tarjeta .frente,
+.tarjeta .atras {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  padding: 25px;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #1a1f71, #4b6cb7);
+  color: white;
+}
+
+.frente .logo {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.frente .chip {
+  width: 60px;
+  height: 40px;
+  background-color: gold;
+  border-radius: 8px;
+  margin: 25px 0;
+}
+
+
+.frente .numero {
+  font-size: 20px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.frente .detalles {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.frente .marca {
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.atras {
+  transform: rotateY(180deg);
+}
+
+.cinta-magnetica {
+  background: #000;
+  height: 40px;
+  margin-bottom: 25px;
+}
+
+.firma {
+  background: #fff;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.cvv {
+  background: #ccc;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.texto-legal {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #1a1f71;
+  color: white;
+  margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+  .contenido {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tarjeta {
+    width: 90vw;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .frente, .atras {
+    font-size: 90%;
+  }
+}
